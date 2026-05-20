@@ -1,0 +1,56 @@
+build_job:
+  stage: build
+  image: maven:3.9
+  variables:
+    NODE_ENV: "production"
+    APP_VERSION: "2.0.0"
+  script:
+    - echo "====================================================="
+    - echo "Building the project... $NODE_ENV & $APP_VERSION"
+    - echo "IS_TEST_RUN = $IS_TEST_RUN"
+    - echo "====================================================="
+    - ls -la
+
+build_job1:
+  stage: build
+  when: manual
+  image: maven:3.9
+  variables:
+    NODE_ENV: "production"
+    APP_VERSION: "2.0.0"
+  before_script:
+    - echo "Preparing environment..."
+  script:
+    - echo "====================================================="
+    - echo "Building the project... $NODE_ENV & $APP_VERSION"
+    - echo "IS_TEST_RUN = $IS_TEST_RUN"
+    - echo "====================================================="
+    - ls -la
+
+build_job2:
+  stage: build
+  needs:
+    - job: build_job1
+  image: maven:3.9
+  variables:
+    NODE_ENV: "production"
+    APP_VERSION: "2.0.0"
+  script:
+    - echo "====================================================="
+    - echo "Building the project... $NODE_ENV & $APP_VERSION"
+    - echo "IS_TEST_RUN = $IS_TEST_RUN"
+    - echo "====================================================="
+    - ls -la
+  after_script:
+    - echo "Cleaning up..."
+    - job: build_job1
+  image: maven:3.9
+  variables:
+    NODE_ENV: "production"
+    APP_VERSION: "2.0.0"
+  script:
+    - echo "Building the project... $NODE_ENV & $APP_VERSION"
+    - echo "IS_TEST_RUN = $IS_TEST_RUN"
+    - ls -la
+  after_script:
+    - echo "Cleaning up..."
