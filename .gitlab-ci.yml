@@ -1,3 +1,11 @@
+.variables:
+    ENV_HOSTNAME:
+        value: "dev.devopswithprashant.com"
+        description: "hostname of env where deployment needs to be done"
+    Artifact_version:
+        value: "1.0.0"
+        description: "version of the artifacts which need to be deploy on environment"
+
 stages:
     - predeploy
     - deploy
