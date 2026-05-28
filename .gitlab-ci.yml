@@ -1,4 +1,4 @@
-.variables:
+variables:
     ENV_HOSTNAME:
         value: "dev.devopswithprashant.com"
         description: "hostname of env where deployment needs to be done"
